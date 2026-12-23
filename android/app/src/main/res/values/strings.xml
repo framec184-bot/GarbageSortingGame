@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">garbagesortinggame</string>
+    <string name="title_activity_main">garbagesortinggame</string>
+    <string name="package_name">com.garbage.sortinggame</string>
+    <string name="custom_url_scheme">com.garbage.sortinggame</string>
+</resources>

@@ -1,0 +1,405 @@
+
+/* =========================
+   GLOBAL SETTINGS
+========================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    width: 100%;
+    overflow-x: hidden;
+
+    background:
+        radial-gradient(circle at 10% 15%, #d8ffb8 0%, transparent 25%),
+        radial-gradient(circle at 90% 80%, #a1f3a5 0%, transparent 25%),
+        linear-gradient(135deg, #b9f6ca, #43a86b, #176b43);
+
+    background-attachment: fixed;
+}
+
+/* =========================
+   MAIN APP FULL SCREEN
+========================= */
+
+#app {
+    width: 100%;
+    max-width: none;
+    min-height: 100vh;
+    margin: 0;
+    padding: 35px clamp(15px, 4vw, 60px);
+
+    background: rgba(255, 255, 255, 0.12);
+    text-align: center;
+    box-shadow: none;
+    border-radius: 0;
+}
+
+/* =========================
+   HEADINGS
+========================= */
+
+h1 {
+    color: #ffffff;
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 900;
+    margin-bottom: 15px;
+
+    text-shadow: 0 4px 8px #155d35;
+}
+
+h2 {
+    color: #197a43;
+    font-size: 32px;
+    margin: 20px;
+}
+
+h3 {
+    color: #ffffff;
+    font-size: 24px;
+    margin: 20px;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+button {
+    background: linear-gradient(135deg, #25c46b, #087b3d);
+    color: white;
+
+    border: 3px solid white;
+    padding: 16px 40px;
+
+    border-radius: 50px;
+    font-size: 20px;
+    font-weight: bold;
+
+    cursor: pointer;
+    margin-top: 20px;
+
+    box-shadow: 0 6px 0 #07552e;
+    transition: 0.25s;
+}
+
+button:hover {
+    transform: translateY(-4px);
+    background: linear-gradient(135deg, #42e887, #129b52);
+}
+
+button:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 #07552e;
+}
+
+/* =========================
+   SCREEN
+========================= */
+
+.screen {
+    width: 100%;
+    min-height: calc(100vh - 70px);
+    padding: 25px 10px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   MENU SCREEN
+========================= */
+
+#menuScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#menuScreen p {
+    color: white;
+    font-size: 23px;
+    margin: 15px;
+    text-shadow: 0 2px 5px #155d35;
+}
+
+#menuScreen h1 {
+    font-size: clamp(35px, 6vw, 65px);
+}
+
+/* =========================
+   INSTRUCTIONS
+========================= */
+
+.instructions {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 25px;
+    border-radius: 25px;
+
+    margin: 25px auto;
+    max-width: 500px;
+
+    line-height: 2;
+    font-size: 22px;
+
+    box-shadow: 0 10px 25px #14532d44;
+}
+
+#howScreen p {
+    color: rgb(0, 0, 0);
+    font-size: 20px;
+}
+
+/* =========================
+   SCORE AND TIMER
+========================= */
+
+.status {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    padding: 22px;
+    border-radius: 20px;
+
+    max-width: 900px;
+    margin: 20px auto;
+
+    font-size: 24px;
+    color: #176b43;
+    font-weight: bold;
+
+    box-shadow: 0 8px 20px #14532d33;
+}
+
+/* =========================
+   TRASH AREA
+========================= */
+
+#trashArea {
+    margin: 30px auto;
+
+    min-height: 180px;
+
+    max-width: 850px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255, 255, 255, 0.95);
+
+    border: 4px dashed #40b66b;
+    border-radius: 30px;
+
+    box-shadow: 0 10px 25px #14532d33;
+}
+
+/* =========================
+   TRASH CARD
+========================= */
+
+.trash {
+    min-width: 200px;
+    min-height: 130px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    background: linear-gradient(145deg, #fff7d6, #ffdf85);
+
+    border: 4px solid #f4b942;
+    border-radius: 25px;
+
+    padding: 20px;
+
+    font-size: 27px;
+    font-weight: bold;
+    color: #77511b;
+
+    cursor: grab;
+    user-select: none;
+
+    box-shadow: 0 8px 0 #d8a33c;
+
+    transition: 0.25s;
+}
+
+.trash:hover {
+    transform: scale(1.08) rotate(-2deg);
+}
+
+/* =========================
+   BINS
+========================= */
+
+.bins {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 25px;
+
+    max-width: 1100px;
+    margin: 35px auto;
+}
+
+.bin {
+    min-height: 190px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+
+    border: 5px solid white;
+    border-radius: 25px;
+
+    padding: 20px 10px;
+
+    font-size: 65px;
+    color: white;
+
+    cursor: pointer;
+
+    box-shadow: 0 9px 0 #0003;
+
+    transition: 0.25s;
+}
+
+.bin p {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 10px;
+    color: #ffffff;
+    text-shadow: 0 2px 4px #0005;
+}
+
+/* Recycle - Blue */
+
+.bin[data-type="recycle"] {
+    background: linear-gradient(145deg, #48aaff, #0967c5);
+}
+
+/* Wet - Green */
+
+.bin[data-type="wet"] {
+    background: linear-gradient(145deg, #57d66e, #168b3c);
+}
+
+/* General - Yellow */
+
+.bin[data-type="general"] {
+    background: linear-gradient(145deg, #ffd94f, #e69a00);
+}
+
+/* Hazard - Red */
+
+.bin[data-type="hazard"] {
+    background: linear-gradient(145deg, #ff7777, #d52222);
+}
+
+/* Hover */
+
+.bin:hover {
+    transform: translateY(-8px) scale(1.03);
+}
+
+.bin.over {
+    outline: 6px solid #ffffff;
+    transform: scale(1.06);
+    filter: brightness(1.15);
+}
+
+/* =========================
+   GAME MESSAGE
+========================= */
+
+#message {
+    font-size: 25px;
+    font-weight: bold;
+
+    color: white;
+
+    min-height: 45px;
+    margin-top: 20px;
+
+    text-shadow: 0 2px 5px #14532d;
+}
+
+/* =========================
+   RESULT SCREEN
+========================= */
+
+#resultScreen {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#finalScore {
+    font-size: clamp(60px, 10vw, 100px);
+    color: #ffffff;
+    text-shadow: 0 5px 10px #155d35;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .bins {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+    }
+
+    .bin {
+        min-height: 150px;
+        font-size: 50px;
+    }
+
+    .bin p {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 500px) {
+
+    #app {
+        padding: 15px;
+    }
+
+    .status {
+        font-size: 16px;
+        padding: 15px 8px;
+    }
+
+    .trash {
+        min-width: 160px;
+        font-size: 21px;
+    }
+
+    .bin {
+        min-height: 125px;
+        font-size: 40px;
+    }
+
+    .bin p {
+        font-size: 15px;
+    }
+
+    .instructions {
+        font-size: 18px;
+    }
+}

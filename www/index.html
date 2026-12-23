@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Garbage Sorting Game</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="app">
+
+        <!-- หน้าเมนู -->
+        <section id="menuScreen" class="screen">
+            <h1>♻️ Garbage Sorting Game</h1>
+            <p>เกมแยกขยะเพื่อสิ่งแวดล้อม</p>
+            <button id="startBtn">START GAME</button>
+        </section>
+
+        <!-- หน้าวิธีเล่น -->
+        <section id="howScreen" class="screen hidden">
+            <h1>📖 วิธีการเล่น</h1>
+            <p>ลากขยะไปใส่ถังให้ตรงกับประเภท</p>
+
+            <div class="instructions">
+                <p>🔵 ขยะรีไซเคิล</p>
+                <p>🟢 ขยะเปียก</p>
+                <p>🟡 ขยะทั่วไป</p>
+                <p>🔴 ขยะอันตราย</p>
+            </div>
+
+            <p>ตอบถูกได้รับ 10 คะแนน</p>
+            <button id="playBtn">เริ่มเล่น</button>
+        </section>
+
+        <!-- หน้าเล่นเกม -->
+        <section id="gameScreen" class="screen hidden">
+            <h1>♻️ แยกขยะให้ถูกถัง</h1>
+
+            <div class="status">
+                <span>คะแนน: <b id="score">0</b></span>
+                <span>เวลา: <b id="time">60</b> วินาที</span>
+            </div>
+
+            <h3>ลากขยะลงถังที่ถูกต้อง</h3>
+
+            <div id="trashArea"></div>
+
+            <div class="bins">
+                <div class="bin" data-type="recycle">
+                    🔵
+                    <p>รีไซเคิล</p>
+                </div>
+
+                <div class="bin" data-type="wet">
+                    🟢
+                    <p>ขยะเปียก</p>
+                </div>
+
+                <div class="bin" data-type="general">
+                    🟡
+                    <p>ขยะทั่วไป</p>
+                </div>
+
+                <div class="bin" data-type="hazard">
+                    🔴
+                    <p>ขยะอันตราย</p>
+                </div>
+            </div>
+
+            <p id="message"></p>
+        </section>
+
+        <!-- หน้าสรุปผล -->
+        <section id="resultScreen" class="screen hidden">
+            <h1>🏆 จบเกมแล้ว!</h1>
+            <h2>คะแนนของคุณ</h2>
+            <h1 id="finalScore">0</h1>
+            <button id="restartBtn">เล่นอีกครั้ง</button>
+        </section>
+
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
